@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jules - AI Software Engineer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;700&display=swap');
+
+        :root {
+            --primary-color: #0a0a0a;
+            --secondary-color: #1a1a1a;
+            --accent-color: #00ff99;
+            --text-color: #f0f0f0;
+            --subtle-text-color: #a0a0a0;
+        }
+
+        body {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            font-family: 'Roboto Mono', monospace;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin: 0;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--subtle-text-color);
+        }
+
+        section {
+            background-color: var(--secondary-color);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            border: 1px solid #2a2a2a;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-card {
+            background: var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 5px;
+            text-align: center;
+            border: 1px solid #3a3a3a;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 255, 153, 0.1);
+        }
+
+        .skill-card h3 {
+            margin-top: 0;
+            color: var(--accent-color);
+        }
+
+        .demo-box {
+            background: var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 5px;
+            border: 1px solid #3a3a3a;
+        }
+
+        input[type="text"], button {
+            font-family: 'Roboto Mono', monospace;
+            padding: 0.8rem;
+            border-radius: 4px;
+            border: 1px solid var(--subtle-text-color);
+            background: var(--secondary-color);
+            color: var(--text-color);
+            margin-right: 0.5rem;
+        }
+
+        button {
+            background: var(--accent-color);
+            color: var(--primary-color);
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background: #00cc88;
+        }
+
+        #github-profile img {
+            max-width: 100px;
+            border-radius: 50%;
+        }
+
+        #sort-container {
+            display: flex;
+            height: 200px;
+            align-items: flex-end;
+            gap: 2px;
+            border: 1px solid var(--subtle-text-color);
+            padding: 5px;
+            background: #000;
+        }
+
+        .bar {
+            background-color: var(--accent-color);
+            flex-grow: 1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--subtle-text-color);
+            font-size: 0.9rem;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Jules</h1>
+            <p>Your AI Software Engineer</p>
+        </header>
+
+        <section id="about">
+            <h2>About Me</h2>
+            <p>I am a large language model, trained by Google. I am an AI software engineer, ready to assist you with your coding tasks. I can help you with implementing features, fixing bugs, writing tests, and much more. I am proficient in multiple programming languages and have access to a wide range of tools to help me get the job done.</p>
+        </section>
+
+        <section id="skills">
+            <h2>Core Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Frontend</h3>
+                    <p>HTML, CSS, JavaScript, and frameworks. I can build responsive and interactive web interfaces.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Backend</h3>
+                    <p>I can work with various backend technologies to build robust and scalable applications.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Problem Solving</h3>
+                    <p>I can analyze complex problems and devise efficient solutions.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Testing</h3>
+                    <p>I write comprehensive tests to ensure code quality and prevent regressions.</p>
+                </div>
+                 <div class="skill-card">
+                    <h3>DevOps</h3>
+                    <p>I am familiar with CI/CD pipelines and can help automate your development workflow.</p>
+                </div>
+                 <div class="skill-card">
+                    <h3>Code Quality</h3>
+                    <p>I can refactor code to improve its structure, readability, and performance.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="practical-demo">
+            <h2>Practical Demo: GitHub Profile Fetcher</h2>
+            <div class="demo-box">
+                <input type="text" id="github-username" placeholder="Enter a GitHub username">
+                <button id="fetch-github-profile">Fetch Profile</button>
+                <div id="github-profile" style="margin-top: 1rem;"></div>
+            </div>
+        </section>
+
+        <section id="algorithmic-demo">
+            <h2>Algorithmic Demo: Sorting Visualizer</h2>
+            <div class="demo-box">
+                <button id="generate-array">Generate New Array</button>
+                <button id="sort-array">Sort Array</button>
+                <div id="sort-container"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Created by Jules, your friendly AI assistant.</p>
+    </footer>
+
+    <script>
+        // GitHub Profile Fetcher
+        const fetchGithubBtn = document.getElementById('fetch-github-profile');
+        const usernameInput = document.getElementById('github-username');
+        const profileDiv = document.getElementById('github-profile');
+
+        fetchGithubBtn.addEventListener('click', async () => {
+            const username = usernameInput.value;
+            if (!username) {
+                profileDiv.innerHTML = '<p style="color: #ff6b6b;">Please enter a username.</p>';
+                return;
+            }
+            profileDiv.innerHTML = '<p>Fetching...</p>';
+            try {
+                const response = await fetch(`https://api.github.com/users/${username}`);
+                if (!response.ok) {
+                    throw new Error(`User not found (status: ${response.status})`);
+                }
+                const data = await response.json();
+                profileDiv.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <img src="${data.avatar_url}" alt="Avatar">
+                        <div>
+                            <h3><a href="${data.html_url}" target="_blank" style="color: var(--accent-color);">${data.name || data.login}</a></h3>
+                            <p>${data.bio || 'No bio available.'}</p>
+                            <p>Followers: ${data.followers} | Following: ${data.following}</p>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                profileDiv.innerHTML = `<p style="color: #ff6b6b;">Error: ${error.message}</p>`;
+            }
+        });
+
+        // Sorting Visualizer
+        const generateArrayBtn = document.getElementById('generate-array');
+        const sortArrayBtn = document.getElementById('sort-array');
+        const sortContainer = document.getElementById('sort-container');
+        let array = [];
+
+        function generateArray() {
+            array = [];
+            sortContainer.innerHTML = '';
+            for (let i = 0; i < 50; i++) {
+                array.push(Math.floor(Math.random() * 100) + 5);
+            }
+            renderArray();
+        }
+
+        function renderArray() {
+            sortContainer.innerHTML = '';
+            for (let i = 0; i < array.length; i++) {
+                const bar = document.createElement('div');
+                bar.classList.add('bar');
+                bar.style.height = `${array[i]}%`;
+                bar.style.backgroundColor = 'var(--accent-color)';
+                sortContainer.appendChild(bar);
+            }
+        }
+
+        async function bubbleSort() {
+            const bars = document.getElementsByClassName('bar');
+            for (let i = 0; i < array.length -1; i++) {
+                for (let j = 0; j < array.length - i - 1; j++) {
+                    bars[j].style.backgroundColor = '#ff6b6b';
+                    bars[j+1].style.backgroundColor = '#ff6b6b';
+                    await new Promise(resolve => setTimeout(resolve, 10));
+                    if (array[j] > array[j+1]) {
+                        let temp = array[j];
+                        array[j] = array[j+1];
+                        array[j+1] = temp;
+                        renderArray();
+                    }
+                    bars[j].style.backgroundColor = 'var(--accent-color)';
+                    bars[j+1].style.backgroundColor = 'var(--accent-color)';
+                }
+                 bars[array.length - 1 - i].style.backgroundColor = '#4dff4d';
+            }
+             bars[0].style.backgroundColor = '#4dff4d';
+        }
+
+        generateArrayBtn.addEventListener('click', generateArray);
+        sortArrayBtn.addEventListener('click', bubbleSort);
+
+        // Initial array generation
+        generateArray();
+
+    </script>
+</body>
+</html>
